@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
     <div class="container">
         <!-- Header -->
         <div class="header">
@@ -40,6 +43,18 @@
                     <span class="counter-label">Ngày</span>
                 </div>
             </div>
+        </div>
+
+        <!-- Music Player -->
+        <div class="music-player">
+            <div class="music-title">🎵 Nhạc Tình Yêu</div>
+            <div class="music-controls">
+                <button class="music-btn" id="playBtn">⏸️</button>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
+            </div>
+            <audio id="bgMusic" loop>
+                <source src="music/christina-perri-a-thousand-years-official-music-video_GYcJ4yWv.mp3" type="audio/mpeg">
+            </audio>
         </div>
 
         <!-- Calendar Section -->
@@ -92,6 +107,15 @@
             <span>❤️</span>
             <span>❤️</span>
             <span>❤️</span>
+        </div>
+    </div>
+
+    <!-- Start Overlay -->
+    <div class="start-overlay" id="startOverlay">
+        <div class="start-content">
+            <div class="start-heart">💖</div>
+            <h2 class="start-title">Chào mừng đến với<br>kỷ niệm của chúng ta</h2>
+            <button class="start-btn" id="startBtn">🎵 Bắt đầu</button>
         </div>
     </div>
 
