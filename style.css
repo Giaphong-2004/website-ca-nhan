@@ -1,0 +1,325 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #f5deb3, #ffb6c1, #8b5cf6);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 450px;
+    width: 100%;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header .heart-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.header h1 {
+    color: white;
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+}
+
+.anniversary-badge {
+    background: #ff6b9d;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 25px;
+    display: inline-block;
+    margin-bottom: 15px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.anniversary-date {
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+}
+
+/* Counter Section */
+.counter {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.counter-title {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.counter-main {
+    margin-bottom: 15px;
+}
+
+.counter-years {
+    font-size: 60px;
+    font-weight: bold;
+    color: white;
+}
+
+.counter-years-label {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff6b9d;
+    margin-left: 10px;
+}
+
+.counter-details {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    color: white;
+}
+
+.counter-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.counter-number {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.counter-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Calendar Section */
+.calendar {
+    background: rgba(139, 92, 246, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.calendar-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.dot {
+    width: 8px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+.calendar-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.calendar-month {
+    color: #ff6b9d;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.calendar-year {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.weekday {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.day:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.day.other-month {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.day.anniversary {
+    background: #ff6b9d;
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(255, 107, 157, 0.5);
+}
+
+/* QR Section */
+.qr-section {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.qr-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.qr-glow {
+    position: absolute;
+    inset: -20px;
+    background: linear-gradient(135deg, #ff6b9d, #8b5cf6);
+    border-radius: 50%;
+    filter: blur(30px);
+    opacity: 0.5;
+}
+
+.qr-box {
+    position: relative;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.qr-code {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #f0f0f0, #d0d0d0);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+
+.qr-heart {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 30px;
+    animation: heartbeat 1.5s infinite;
+}
+
+.qr-title {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.qr-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+/* Footer Hearts */
+.footer-hearts {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    opacity: 0.3;
+}
+
+.footer-hearts span {
+    font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .anniversary-date {
+        font-size: 28px;
+    }
+    
+    .counter-years {
+        font-size: 50px;
+    }
+    
+    .counter-details {
+        gap: 20px;
+    }
+}
