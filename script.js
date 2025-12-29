@@ -9,7 +9,6 @@ const ANNIVERSARY_CONFIG = {
 
 // Lấy ngày kỷ niệm từ cấu hình
 function getAnniversaryDate() {
-    // Lưu ý: Tháng trong JavaScript bắt đầu từ 0 (0=Tháng 1, 1=Tháng 2, ...)
     return new Date(ANNIVERSARY_CONFIG.year, ANNIVERSARY_CONFIG.month - 1, ANNIVERSARY_CONFIG.day);
 }
 
@@ -48,26 +47,21 @@ function updateHeroDate() {
 // Tạo lịch động theo ngày kỷ niệm
 function generateCalendar() {
     const calendar = document.getElementById('calendar');
-    calendar.innerHTML = ''; // Xóa lịch cũ
+    calendar.innerHTML = '';
     
     const anniversaryDate = getAnniversaryDate();
     const month = anniversaryDate.getMonth();
     const year = anniversaryDate.getFullYear();
     const anniversaryDay = anniversaryDate.getDate();
     
-    // Cập nhật header lịch
     const monthNames = ['THÁNG 1', 'THÁNG 2', 'THÁNG 3', 'THÁNG 4', 'THÁNG 5', 'THÁNG 6', 
                         'THÁNG 7', 'THÁNG 8', 'THÁNG 9', 'THÁNG 10', 'THÁNG 11', 'THÁNG 12'];
     document.querySelector('.calendar-month').textContent = monthNames[month];
     document.querySelector('.calendar-year').textContent = year;
     
-    // Tính số ngày trong tháng
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    
-    // Tính ngày đầu tiên của tháng là thứ mấy (0 = Chủ nhật)
     const firstDay = new Date(year, month, 1).getDay();
     
-    // Thêm các ngày của tháng trước
     const prevMonthDays = new Date(year, month, 0).getDate();
     for (let i = firstDay - 1; i >= 0; i--) {
         const day = document.createElement('div');
@@ -76,12 +70,10 @@ function generateCalendar() {
         calendar.appendChild(day);
     }
     
-    // Thêm các ngày trong tháng hiện tại
     for (let i = 1; i <= daysInMonth; i++) {
         const day = document.createElement('div');
         day.className = 'day';
         
-        // Highlight ngày kỷ niệm
         if (i === anniversaryDay) {
             day.classList.add('anniversary');
         }
@@ -90,9 +82,8 @@ function generateCalendar() {
         calendar.appendChild(day);
     }
     
-    // Thêm các ngày của tháng sau để lấp đầy lưới
     const totalCells = calendar.children.length;
-    const remainingCells = 42 - totalCells; // 6 hàng x 7 cột = 42 ô
+    const remainingCells = 42 - totalCells;
     for (let i = 1; i <= remainingCells; i++) {
         const day = document.createElement('div');
         day.className = 'day other-month';
@@ -123,7 +114,40 @@ function createFloatingHearts() {
     }, 1000);
 }
 
-// Music Player
+// ========================================
+// VIDEO CONTROLS - THÊM MỚI
+// ========================================
+
+// Lấy video element
+const heroVideo = document.querySelector('.hero video');
+let isVideoPlaying = true;
+
+// Tự động phát video khi load xong
+if (heroVideo) {
+    heroVideo.play().catch(error => {
+        console.log('Video autoplay prevented:', error);
+        isVideoPlaying = false;
+    });
+    
+    // Đảm bảo video loop mượt mà
+    heroVideo.addEventListener('ended', () => {
+        heroVideo.currentTime = 0;
+        heroVideo.play();
+    });
+    
+    // Xử lý lỗi video
+    heroVideo.addEventListener('error', (e) => {
+        console.error('Video error:', e);
+        // Có thể thêm fallback image ở đây nếu video lỗi
+    });
+    
+    // Lazy loading để tối ưu performance
+    heroVideo.setAttribute('loading', 'lazy');
+}
+
+// ========================================
+// MUSIC PLAYER
+// ========================================
 const audio = document.getElementById('bgMusic');
 const playBtn = document.getElementById('playBtn');
 const volumeSlider = document.getElementById('volumeSlider');
@@ -135,7 +159,7 @@ let isPlaying = false;
 // Set initial volume
 audio.volume = 0.5;
 
-// Start button - bật nhạc và ẩn overlay
+// Start button - bật nhạc, ẩn overlay và phát video
 startBtn.addEventListener('click', () => {
     startOverlay.classList.add('hidden');
     setTimeout(() => {
@@ -150,6 +174,15 @@ startBtn.addEventListener('click', () => {
     }).catch(error => {
         console.log('Autoplay prevented:', error);
     });
+    
+    // Phát video nếu chưa phát
+    if (heroVideo && !isVideoPlaying) {
+        heroVideo.play().then(() => {
+            isVideoPlaying = true;
+        }).catch(error => {
+            console.log('Video play prevented:', error);
+        });
+    }
 });
 
 // Play/Pause button
@@ -171,13 +204,20 @@ volumeSlider.addEventListener('input', (e) => {
     audio.volume = e.target.value / 100;
 });
 
-// Khởi chạy khi trang load xong
+// ========================================
+// KHỞI CHẠY KHI TRANG LOAD XONG
+// ========================================
 document.addEventListener('DOMContentLoaded', function() {
-    updateHeroDate();        // Cập nhật ngày hiển thị
-    updateCounter();         // Cập nhật bộ đếm
-    generateCalendar();      // Tạo lịch
-    createFloatingHearts();  // Tạo tim bay
+    updateHeroDate();
+    updateCounter();
+    generateCalendar();
+    createFloatingHearts();
     
-    // Cập nhật bộ đếm mỗi giây để hiển thị thời gian thực
+    // Cập nhật bộ đếm mỗi giây
     setInterval(updateCounter, 1000);
+    
+    // Preload video để load nhanh hơn
+    if (heroVideo) {
+        heroVideo.preload = 'auto';
+    }
 });
